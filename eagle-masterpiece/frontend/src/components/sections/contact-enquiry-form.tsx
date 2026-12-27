@@ -41,7 +41,15 @@ export function ContactEnquiryForm() {
     setSubmitError(undefined);
     setSubmitMessage(undefined);
     try {
-      await submitContactEnquiry(values as ContactEnquiry);
+      await submitContactEnquiry({
+        full_name: values.fullName,
+        email: values.email,
+        phone: values.phone,
+        organisation: values.organisation,
+        enquiry_type: values.enquiryType,
+        subject: values.subject,
+        message: values.message,
+      } satisfies ContactEnquiry);
       reset();
       setSubmitMessage("Thank you. Your enquiry has been sent successfully.");
     } catch {

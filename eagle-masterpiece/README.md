@@ -50,6 +50,8 @@ Before running in any non-local environment, generate a unique `DJANGO_SECRET_KE
 
 The API health endpoint is available at `http://localhost:8000/api/v1/health/`. Django Admin is at `http://localhost:8000/admin/` after creating an administrator with `python manage.py createsuperuser`.
 
+Administrative authentication, role setup and first Super Administrator guidance are documented in [backend/docs/administration.md](backend/docs/administration.md).
+
 ## Frontend setup
 
 ```powershell

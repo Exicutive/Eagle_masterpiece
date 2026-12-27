@@ -1,49 +1,18 @@
-export type PublicationStatus = "draft" | "published";
-
-export type Service = {
-  slug: string;
-  title: string;
-  summary: string;
-  description: string;
-  businessValue: string[];
-  keyAreas: string[];
-  image?: string;
-  status: PublicationStatus;
-};
-
-export type Project = {
-  slug: string;
-  title: string;
-  category: string;
-  overview: string;
-  objectives: string[];
-  challenge: string;
-  approach: string;
-  outcomes: string[];
-  images: string[];
-  relatedProjectSlugs: string[];
-  status: PublicationStatus;
-};
-
-export type Article = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  author?: string;
-  publishedAt?: string;
-  category: string;
-  coverImage?: string;
-  content: string;
-  relatedArticleSlugs: string[];
-  status: PublicationStatus;
-};
-
-export type ContactEnquiry = {
-  fullName: string;
-  email: string;
-  phone?: string;
-  organisation?: string;
-  enquiryType: "general" | "partnership" | "consultation";
-  subject: string;
-  message: string;
-};
+export type ApiImage = string | null;
+export type Paginated<T> = { count: number; next: string | null; previous: string | null; results: T[] };
+export type CoreValue = { id: string; title: string; description: string; ordering: number };
+export type SocialLink = { id: string; label: string; url: string; ordering: number };
+export type CompanyProfile = { legal_name: string; introduction: string; mission: string; vision: string; philosophy: string; email: string; phone: string; address: string; core_values: CoreValue[]; social_links: SocialLink[] };
+export type Category = { id: string; title: string; slug: string; description: string };
+export type ServiceArea = { id: string; title: string; ordering: number };
+export type Service = { id: string; title: string; slug: string; summary: string; description?: string; business_value?: string; category: Category | null; image_url: ApiImage; key_areas?: ServiceArea[]; meta_title?: string; meta_description?: string };
+export type TextItem = { id: string; text: string; ordering: number };
+export type ProjectImage = { id: string; image_url: string; alt_text: string; caption: string; ordering: number };
+export type Project = { id: string; title: string; slug: string; summary: string; overview?: string; challenge?: string; approach?: string; featured: boolean; category: Category | null; published_at: string; meta_title?: string; meta_description?: string; objectives?: TextItem[]; outcomes?: TextItem[]; images?: ProjectImage[]; related_projects?: Project[] };
+export type Tag = { id: string; title: string; slug: string };
+export type Article = { id: string; title: string; slug: string; excerpt: string; content?: string; category: Category | null; tags: Tag[]; author_name: string | null; cover_image_url: ApiImage; featured: boolean; published_at: string; meta_title?: string; meta_description?: string; related_articles?: Article[] };
+export type FocusArea = { id: string; title: string; slug: string; description: string };
+export type Initiative = { id: string; title: string; slug: string; summary: string; description: string; focus_areas: FocusArea[]; image_url: ApiImage; published_at: string };
+export type ImpactStory = { id: string; title: string; slug: string; summary: string; content: string; published_at: string };
+export type TeamMember = { id: string; full_name: string; position: string; biography: string; profile_type: "leadership" | "team"; image_url: ApiImage };
+export type ContactEnquiry = { full_name: string; email: string; phone?: string; organisation?: string; enquiry_type: "general" | "partnership" | "consultation"; subject: string; message: string };

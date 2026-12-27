@@ -5,13 +5,14 @@ from django.db import models
 
 
 class UserRole(models.TextChoices):
-    ADMINISTRATOR = "administrator", "Administrator"
-    EDITOR = "editor", "Editor"
+    SUPER_ADMINISTRATOR = "super_administrator", "Super Administrator"
+    CONTENT_ADMINISTRATOR = "content_administrator", "Content Administrator"
+    ENQUIRY_MANAGER = "enquiry_manager", "Enquiry Manager"
 
 
 class User(AbstractUser):
     id = models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True)
-    role = models.CharField(choices=UserRole, default=UserRole.EDITOR, max_length=32)
+    role = models.CharField(choices=UserRole, default=UserRole.CONTENT_ADMINISTRATOR, max_length=32)
     is_active = models.BooleanField(default=True)
 
     class Meta:

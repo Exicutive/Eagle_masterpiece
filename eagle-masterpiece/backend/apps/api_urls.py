@@ -2,7 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from apps.blog.views import ArticleViewSet, BlogCategoryViewSet
-from apps.impact.views import InitiativeViewSet
+from apps.impact.views import ImpactStoryViewSet, InitiativeViewSet
 from apps.projects.views import ProjectCategoryViewSet, ProjectViewSet
 from apps.services.views import ServiceViewSet
 from apps.team.views import TeamMemberViewSet
@@ -16,6 +16,7 @@ router.register("project-categories", ProjectCategoryViewSet, basename="project-
 router.register("articles", ArticleViewSet, basename="article")
 router.register("blog-categories", BlogCategoryViewSet, basename="blog-category")
 router.register("impact-initiatives", InitiativeViewSet, basename="initiative")
+router.register("impact-stories", ImpactStoryViewSet, basename="impact-story")
 router.register("team", TeamMemberViewSet, basename="team-member")
 
 urlpatterns = [

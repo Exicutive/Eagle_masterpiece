@@ -1,0 +1,1 @@
+{% extends "registration/base_auth.html" %}{% block content %}{% if validlink %}<h2>Activate your account</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Activate account</button></form>{% else %}<p>This activation link is invalid or has expired.</p>{% endif %}{% endblock %}
