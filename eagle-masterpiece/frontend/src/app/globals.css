@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-navy: #10243a;
+  --color-brand-secondary-navy: #183650;
+  --color-brand-gold: #c6a15b;
+  --color-brand-off-white: #f7f7f4;
+  --color-brand-light-grey: #e9ecef;
+  --color-brand-body: #414b56;
+  --color-brand-dark: #17212b;
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-playfair-display);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #17212b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+::selection {
+  background: #c6a15b;
+  color: #17212b;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.125rem;
+  background: #10243a;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  font-weight: 700;
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid #c6a15b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
