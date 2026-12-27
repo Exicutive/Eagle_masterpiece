@@ -1,6 +1,7 @@
 import type {
   InputHTMLAttributes,
   ReactNode,
+  SelectHTMLAttributes,
   TextareaHTMLAttributes,
 } from "react";
 
@@ -117,6 +118,49 @@ export function TextAreaField({
         required={required}
         {...props}
       />
+    </FieldFrame>
+  );
+}
+
+type SelectFieldProps = SelectHTMLAttributes<HTMLSelectElement> & {
+  description?: string;
+  error?: string;
+  label: string;
+  options: Array<{ label: string; value: string }>;
+};
+
+export function SelectField({
+  className,
+  description,
+  error,
+  id,
+  label,
+  options,
+  required,
+  ...props
+}: SelectFieldProps) {
+  const fieldId = id ?? props.name;
+
+  if (!fieldId) {
+    throw new Error("SelectField requires an id or name.");
+  }
+
+  return (
+    <FieldFrame description={description} error={error} id={fieldId} label={label} required={required}>
+      <select
+        aria-describedby={[description ? `${fieldId}-description` : undefined, error ? `${fieldId}-error` : undefined].filter(Boolean).join(" ") || undefined}
+        aria-invalid={Boolean(error)}
+        className={cn(
+          "min-h-11 w-full rounded-sm border border-brand-light-grey bg-white px-3 py-2.5 text-brand-dark outline-none transition focus:border-brand-gold focus:ring-1 focus:ring-brand-gold",
+          error && "border-red-700 focus:border-red-700 focus:ring-red-700",
+          className,
+        )}
+        id={fieldId}
+        required={required}
+        {...props}
+      >
+        {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+      </select>
     </FieldFrame>
   );
 }

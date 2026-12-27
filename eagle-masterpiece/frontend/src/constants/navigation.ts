@@ -14,6 +14,6 @@ export const primaryNavigation: NavigationItem[] = [
 ];
 
 export const legalNavigation: NavigationItem[] = [
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms & Conditions" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-and-conditions", label: "Terms & Conditions" },
 ];

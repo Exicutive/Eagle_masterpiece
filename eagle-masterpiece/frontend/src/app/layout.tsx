@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -34,7 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <div className="flex min-h-screen flex-col">
-          <SiteHeader />
+          <Suspense fallback={<div className="min-h-18 border-b border-brand-light-grey bg-white" />}>
+            <SiteHeader />
+          </Suspense>
           <main className="flex-1" id="main-content">{children}</main>
           <SiteFooter />
         </div>
