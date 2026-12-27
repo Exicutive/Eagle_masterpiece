@@ -1,10 +1,20 @@
-from django.test import SimpleTestCase
-from django.urls import reverse
+from django.core.exceptions import ValidationError
+from rest_framework.test import APITestCase
+
+from .models import CompanyProfile
 
 
-class HealthCheckTests(SimpleTestCase):
-    def test_health_check_returns_ok(self):
-        response = self.client.get(reverse("health-check"))
+class CompanyProfileTests(APITestCase):
+    def test_only_published_profile_is_public(self):
+        CompanyProfile.objects.create(legal_name="Eagle Masterpiece Limited")
+        self.assertEqual(self.client.get("/api/v1/company/").status_code, 404)
+        profile = CompanyProfile.objects.get()
+        profile.is_published = True
+        profile.save()
+        self.assertEqual(self.client.get("/api/v1/company/").status_code, 200)
 
-        self.assertEqual(response.status_code, 200)
-        self.assertJSONEqual(response.content, {"status": "ok"})
+    def test_only_one_company_profile_is_allowed(self):
+        CompanyProfile.objects.create()
+        profile = CompanyProfile()
+        with self.assertRaises(ValidationError):
+            profile.full_clean()
