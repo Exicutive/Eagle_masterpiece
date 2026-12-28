@@ -9,15 +9,24 @@ import { companyProfile, proposedServices } from "@/services/content";
 export async function Homepage() {
   return (
     <>
-      <section className="bg-brand-navy py-20 text-white sm:py-28 lg:py-36">
+      <section
+        aria-label="Professional office and collaborative team"
+        className="relative isolate overflow-hidden bg-brand-navy py-20 text-white sm:py-28 lg:py-36"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 bg-cover bg-center"
+          style={{ backgroundImage: `url("${homepageContent.hero.image}")` }}
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-brand-navy/80" />
         <Container className="max-w-5xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">
             {homepageContent.hero.eyebrow}
           </p>
-          <h1 className="mt-6 font-display text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">
             {homepageContent.hero.headline}
           </h1>
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-200">
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-100">
             {homepageContent.hero.introduction}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -38,6 +47,12 @@ export async function Homepage() {
             <h2 className="mt-5 font-display text-4xl leading-tight text-brand-dark">
               Business insight, strategic thinking and social purpose.
             </h2>
+            <div
+              aria-label="Professionals working together around a table"
+              className="mt-8 min-h-72 rounded-sm bg-cover bg-center"
+              role="img"
+              style={{ backgroundImage: `url("${homepageContent.teamImage}")` }}
+            />
           </div>
           <div>
             <p className="text-base leading-8 text-brand-body">{companyProfile.introduction}</p>

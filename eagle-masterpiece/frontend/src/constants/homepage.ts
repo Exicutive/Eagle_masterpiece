@@ -19,6 +19,8 @@ export const homepageContent = {
   },
   impactImage:
     "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1400&q=85",
+  teamImage:
+    "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85",
 } as const;
 
 export type ProposedService = {
