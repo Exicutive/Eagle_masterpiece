@@ -36,10 +36,10 @@ export function SiteFooter() {
           </FooterGroup>
 
           <FooterGroup heading="Connect">
-            <p className="text-sm leading-6 text-slate-300">Contact details to be confirmed.</p>
+            <Link className="text-sm leading-6 text-slate-300 hover:text-white" href="/contact">Send an enquiry</Link>
             <div className="mt-4 flex items-center gap-2 text-sm text-slate-300">
               <ExternalLink aria-hidden="true" size={16} />
-              <span>LinkedIn to be confirmed</span>
+              <a className="hover:text-white" href="https://www.linkedin.com/in/olaoluwa-durojaiye-389b2b30" rel="noreferrer" target="_blank">Professional profile</a>
             </div>
           </FooterGroup>
         </div>

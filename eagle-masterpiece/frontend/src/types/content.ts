@@ -15,4 +15,4 @@ export type FocusArea = { id: string; title: string; slug: string; description: 
 export type Initiative = { id: string; title: string; slug: string; summary: string; description: string; focus_areas: FocusArea[]; image_url: ApiImage; published_at: string };
 export type ImpactStory = { id: string; title: string; slug: string; summary: string; content: string; published_at: string };
 export type TeamMember = { id: string; full_name: string; position: string; biography: string; profile_type: "leadership" | "team"; image_url: ApiImage };
-export type ContactEnquiry = { full_name: string; email: string; phone?: string; organisation?: string; enquiry_type: "general" | "partnership" | "consultation"; subject: string; message: string };
+export type ContactEnquiry = { full_name: string; email: string; phone?: string; organisation?: string; enquiry_type: "general" | "partnership" | "consultation" | "training" | "social_enterprise"; subject: string; message: string };

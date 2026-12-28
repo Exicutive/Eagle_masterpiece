@@ -11,9 +11,9 @@ import {
 export const homepageContent = {
   hero: {
     eyebrow: "Eagle Masterpiece Limited",
-    headline: "Official company positioning to be confirmed.",
+    headline: "Building Business Excellence. Advancing Sustainable Impact.",
     introduction:
-      "Eagle Masterpiece Limited is a consulting, business and social enterprise organisation associated with Lagos, Nigeria.",
+      "Eagle Masterpiece Limited brings together business insight, strategic thinking, professional development and social enterprise to support organisations, individuals and communities in pursuing meaningful progress.",
     image:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85",
   },
@@ -54,12 +54,6 @@ export const proposedApproach = [
 ] as const;
 
 export const placeholderProjects = [
-  { category: "Project profile", title: "Case study to be confirmed" },
-  { category: "Project profile", title: "Case study to be confirmed" },
-] as const;
-
-export const placeholderInsights = [
-  "Insights will appear here once published.",
-  "Company updates will appear here once published.",
-  "Research and perspectives will appear here once published.",
+  { category: "Project profile", title: "Verified case study — pending approval" },
+  { category: "Project profile", title: "Verified engagement — pending approval" },
 ] as const;

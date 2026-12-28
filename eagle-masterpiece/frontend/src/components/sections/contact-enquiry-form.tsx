@@ -13,7 +13,7 @@ import type { ContactEnquiry } from "@/types/content";
 
 const enquirySchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
-  enquiryType: z.enum(["general", "partnership", "consultation"]),
+  enquiryType: z.enum(["general", "partnership", "consultation", "training", "social_enterprise"]),
   fullName: z.string().trim().min(2, "Enter your full name.").max(120, "Name must be 120 characters or fewer."),
   message: z.string().trim().min(20, "Please provide at least 20 characters.").max(4000, "Message must be 4,000 characters or fewer."),
   organisation: z.string().trim().max(160, "Organisation must be 160 characters or fewer.").optional(),
@@ -27,6 +27,8 @@ const enquiryOptions = [
   { label: "General enquiry", value: "general" },
   { label: "Partnership enquiry", value: "partnership" },
   { label: "Consultation enquiry", value: "consultation" },
+  { label: "Professional training enquiry", value: "training" },
+  { label: "Social enterprise enquiry", value: "social_enterprise" },
 ];
 
 export function ContactEnquiryForm() {
@@ -51,7 +53,7 @@ export function ContactEnquiryForm() {
         message: values.message,
       } satisfies ContactEnquiry);
       reset();
-      setSubmitMessage("Thank you. Your enquiry has been sent successfully.");
+      setSubmitMessage("Your email application should open with the enquiry details.");
     } catch {
       setSubmitError("We could not send your enquiry at this time. Please try again later.");
     }

@@ -1,44 +1,153 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { ErrorState, EmptyState } from "@/components/ui/status-states";
-import { getArticles, getCompanyProfile, getInitiatives, getProjects, getServices, getTeam } from "@/services/content";
-import type { Article, CompanyProfile, Initiative, Project, Service, TeamMember } from "@/types/content";
-
-type Settled<T> = { data?: T; error?: boolean };
-async function safe<T>(request: Promise<T>): Promise<Settled<T>> { try { return { data: await request }; } catch { return { error: true }; } }
+import { homepageContent, placeholderProjects, proposedApproach } from "@/constants/homepage";
+import { companyProfile, impactFocusAreas, proposedInsightTopics, proposedServices } from "@/services/content";
 
 export async function Homepage() {
-  const [company, services, projects, articles, initiatives, leadership] = await Promise.all([
-    safe(getCompanyProfile()), safe(getServices()), safe(getProjects({ featured: true })), safe(getArticles({ featured: true })), safe(getInitiatives()), safe(getTeam("leadership")),
-  ]);
-  return <>
-    <Hero company={company} />
-    <Introduction company={company} leadership={leadership} />
-    <Services content={services} />
-    <Impact content={initiatives} />
-    <Projects content={projects} />
-    <Insights content={articles} />
-    <ContactCallout />
-  </>;
-}
+  return (
+    <>
+      <section className="bg-brand-navy py-20 text-white sm:py-28 lg:py-36">
+        <Container className="max-w-5xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">{homepageContent.hero.eyebrow}</p>
+          <h1 className="mt-6 font-display text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">{homepageContent.hero.headline}</h1>
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-200">{homepageContent.hero.introduction}</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink className="bg-brand-gold text-brand-dark hover:bg-[#d5b574]" href="/services">Explore Our Services <ArrowRight aria-hidden="true" size={17}/></ButtonLink>
+            <ButtonLink className="border-white text-white hover:bg-white hover:text-brand-navy" href="/contact" variant="secondary">Contact Us</ButtonLink>
+          </div>
+        </Container>
+      </section>
 
-function Hero({ company }: { company: Settled<CompanyProfile> }) {
-  if (!company.data) return <section className="bg-brand-off-white py-20"><Container><ErrorState message="Company information is not available right now. Please try again shortly." title="Content service unavailable" /></Container></section>;
-  return <section className="bg-brand-navy py-20 text-white sm:py-28 lg:py-36"><Container className="max-w-4xl"><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">{company.data.legal_name}</p><h1 className="mt-6 font-display text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">{company.data.introduction || company.data.legal_name}</h1><div className="mt-9 flex flex-col gap-3 sm:flex-row"><ButtonLink className="bg-brand-gold text-brand-dark hover:bg-[#d5b574]" href="/services">Explore our services <ArrowRight aria-hidden="true" size={17}/></ButtonLink><ButtonLink className="border-white text-white hover:bg-white hover:text-brand-navy" href="/contact" variant="secondary">Contact us</ButtonLink></div></Container></section>;
-}
+      <section className="bg-white py-20 sm:py-28">
+        <Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Who we are</p>
+            <h2 className="mt-5 font-display text-4xl leading-tight text-brand-dark">Business insight, strategic thinking and social purpose.</h2>
+          </div>
+          <div>
+            <p className="text-base leading-8 text-brand-body">{companyProfile.introduction}</p>
+            {companyProfile.core_values.length ? (
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                {companyProfile.core_values.slice(0, 4).map((value) => (
+                  <li className="border-l-2 border-brand-gold pl-4 text-sm text-brand-body" key={value.id}>
+                    <strong className="block text-brand-dark">{value.title}</strong>
+                    {value.description}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <Link className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-brand-navy" href="/about">Learn about the company <ArrowRight aria-hidden="true" size={16}/></Link>
+          </div>
+        </Container>
+      </section>
 
-function Introduction({ company, leadership }: { company: Settled<CompanyProfile>; leadership: Settled<{ results: TeamMember[] }> }) {
-  return <section className="bg-white py-20 sm:py-28"><Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Who we are</p><h2 className="mt-5 font-display text-4xl leading-tight text-brand-dark">{company.data?.mission || "Our mission will be shared here when published."}</h2></div><div><p className="text-base leading-8 text-brand-body">{company.data?.philosophy || company.data?.vision || "Company information is being prepared for publication."}</p>{company.data?.core_values.length ? <ul className="mt-8 grid gap-3 sm:grid-cols-2">{company.data.core_values.map(value => <li className="border-l-2 border-brand-gold pl-4 text-sm text-brand-body" key={value.id}><strong className="block text-brand-dark">{value.title}</strong>{value.description}</li>)}</ul> : null}{leadership.data?.results.length ? <p className="mt-8 text-sm text-brand-body">Leadership profiles are available in the About section.</p> : null}<Link className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-brand-navy" href="/about">About us <ArrowRight aria-hidden="true" size={16}/></Link></div></Container></section>;
-}
+      <section className="bg-brand-off-white py-20 sm:py-28">
+        <Container>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Our services</p>
+              <h2 className="mt-4 font-display text-4xl text-brand-dark">Proposed areas of expertise</h2>
+            </div>
+            <Link className="text-sm font-bold text-brand-navy" href="/services">View all services</Link>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {proposedServices.map((service) => (
+              <article className="border-t border-brand-light-grey py-7" key={service.id}>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">Proposed service</p>
+                <h3 className="mt-3 text-xl font-bold text-brand-dark">{service.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-brand-body">{service.summary}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
 
-function Services({ content }: { content: Settled<{ results: Service[] }> }) { return <ApiSection title="Services" link="/services" linkLabel="View all services"><ListState error={content.error} empty="No services are currently published." items={content.data?.results}>{service => <article className="border-t border-brand-light-grey py-7" key={service.id}><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">{service.category?.title}</p><h3 className="mt-3 text-2xl font-bold text-brand-dark">{service.title}</h3><p className="mt-3 max-w-xl text-sm leading-7 text-brand-body">{service.summary}</p><Link className="mt-4 inline-flex text-sm font-bold text-brand-navy" href={`/services/${service.slug}`}>Explore service</Link></article>}</ListState></ApiSection>; }
-function Impact({ content }: { content: Settled<{ results: Initiative[] }> }) { return <section className="bg-brand-navy py-20 text-white sm:py-28"><Container><div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Our impact</p><h2 className="mt-5 font-display text-4xl leading-tight">Social enterprise initiatives</h2><Link className="mt-7 inline-flex gap-2 text-sm font-bold text-brand-gold" href="/impact">Explore impact <ArrowRight aria-hidden="true" size={16}/></Link></div>{content.error ? <ErrorState message="Impact content is unavailable right now." title="Unable to load initiatives"/> : content.data?.results.length ? <div className="grid gap-5 sm:grid-cols-2">{content.data.results.slice(0, 2).map(item => <article className="border border-white/15 p-6" key={item.id}><h3 className="font-display text-2xl">{item.title}</h3><p className="mt-4 text-sm leading-7 text-slate-200">{item.summary}</p></article>)}</div> : <EmptyState message="Published initiatives will appear here." title="No initiatives published"/>}</div></Container></section>; }
-function Projects({ content }: { content: Settled<{ results: Project[] }> }) { return <ApiSection title="Featured projects" link="/projects" linkLabel="View all projects"><ListState error={content.error} empty="No featured projects are currently published." items={content.data?.results}>{project => <article className="border-t border-brand-light-grey py-7" key={project.id}><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">{project.category?.title}</p><h3 className="mt-3 font-display text-3xl text-brand-dark">{project.title}</h3><p className="mt-3 max-w-xl text-sm leading-7 text-brand-body">{project.summary}</p><Link className="mt-4 inline-flex text-sm font-bold text-brand-navy" href={`/projects/${project.slug}`}>Read project</Link></article>}</ListState></ApiSection>; }
-function Insights({ content }: { content: Settled<{ results: Article[] }> }) { return <section className="bg-brand-off-white py-20 sm:py-28"><Container><div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Insights</p><h2 className="mt-4 font-display text-4xl text-brand-dark">Published perspectives</h2></div><Link className="text-sm font-bold text-brand-navy" href="/insights">Visit insights</Link></div><ListState error={content.error} empty="No articles are currently published." items={content.data?.results}>{article => <article className="border-t border-brand-light-grey py-7" key={article.id}><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">{article.category?.title}</p><h3 className="mt-3 font-display text-3xl text-brand-dark">{article.title}</h3><p className="mt-3 max-w-xl text-sm leading-7 text-brand-body">{article.excerpt}</p><Link className="mt-4 inline-flex text-sm font-bold text-brand-navy" href={`/insights/${article.slug}`}>Read article</Link></article>}</ListState></Container></section>; }
-function ContactCallout() { return <section className="bg-white py-20"><Container className="bg-brand-navy px-7 py-12 text-white sm:px-12"><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Contact</p><h2 className="mt-5 font-display text-4xl">Start a conversation.</h2><ButtonLink className="mt-7 bg-brand-gold text-brand-dark hover:bg-[#d5b574]" href="/contact">Contact us <ExternalLink aria-hidden="true" size={16}/></ButtonLink></Container></section>; }
-function ApiSection({ children, link, linkLabel, title }: { children: ReactNode; link: string; linkLabel: string; title: string }) { return <section className="bg-white py-20 sm:py-28"><Container><div className="flex items-end justify-between gap-6"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">{title}</p><h2 className="mt-4 font-display text-4xl text-brand-dark">Published {title.toLowerCase()}</h2></div><Link className="text-sm font-bold text-brand-navy" href={link}>{linkLabel}</Link></div><div className="mt-10">{children}</div></Container></section>; }
-function ListState<T extends { id: string }>({ error, empty, items, children }: { error?: boolean; empty: string; items?: T[]; children: (item: T) => ReactNode }) { if (error) return <ErrorState/>; if (!items?.length) return <EmptyState message={empty}/>; return <div>{items.map(children)}</div>; }
+      <section className="bg-white py-20 sm:py-28">
+        <Container>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Our approach</p>
+          <h2 className="mt-4 max-w-3xl font-display text-4xl text-brand-dark">Clear thinking, professional expertise and practical follow-through.</h2>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {proposedApproach.map((step) => (
+              <article className="border-t border-brand-gold bg-brand-off-white p-6" key={step.number}>
+                <p className="text-xs font-bold text-brand-gold">{step.number}</p>
+                <h3 className="mt-4 font-display text-2xl text-brand-dark">{step.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-brand-body">{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-brand-navy py-20 text-white sm:py-28">
+        <Container className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Our impact</p>
+            <h2 className="mt-5 font-display text-4xl leading-tight">Social enterprise with responsible intent.</h2>
+            <Link className="mt-7 inline-flex gap-2 text-sm font-bold text-brand-gold" href="/impact">Explore impact <ArrowRight aria-hidden="true" size={16}/></Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {impactFocusAreas.slice(0, 4).map((area) => (
+              <article className="border border-white/15 p-6" key={area.id}>
+                <h3 className="font-display text-2xl">{area.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-slate-200">{area.description}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-20 sm:py-28">
+        <Container>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Featured projects</p>
+              <h2 className="mt-4 font-display text-4xl text-brand-dark">Verified work will speak for itself.</h2>
+            </div>
+            <Link className="text-sm font-bold text-brand-navy" href="/projects">View project portfolio</Link>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {placeholderProjects.map((project) => (
+              <article className="border-t border-brand-light-grey py-7" key={project.title}>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">{project.category}</p>
+                <h3 className="mt-3 font-display text-3xl text-brand-dark">{project.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-brand-body">No fictional case study is presented. Verified project information can be added here after approval.</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-brand-off-white py-20 sm:py-28">
+        <Container>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Insights</p>
+              <h2 className="mt-4 font-display text-4xl text-brand-dark">Future perspectives for professional audiences</h2>
+            </div>
+            <Link className="text-sm font-bold text-brand-navy" href="/insights">Visit insights</Link>
+          </div>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {proposedInsightTopics.slice(0, 3).map((topic) => (
+              <article className="border-t border-brand-light-grey py-7" key={topic}>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">Proposed topic</p>
+                <h3 className="mt-3 font-display text-2xl text-brand-dark">{topic}</h3>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-20">
+        <Container className="bg-brand-navy px-7 py-12 text-white sm:px-12">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Contact</p>
+          <h2 className="mt-5 font-display text-4xl">Start a conversation.</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-200">Discuss a business consultation, professional training requirement, partnership opportunity or social enterprise engagement.</p>
+          <ButtonLink className="mt-7 bg-brand-gold text-brand-dark hover:bg-[#d5b574]" href="/contact">Contact us <ExternalLink aria-hidden="true" size={16}/></ButtonLink>
+        </Container>
+      </section>
+    </>
+  );
+}
