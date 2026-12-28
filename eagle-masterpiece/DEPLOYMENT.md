@@ -8,8 +8,6 @@ This project is configured for:
 - Cloudinary media storage
 - Render-provided HTTPS
 
-The deployment blueprint is [render.yaml](render.yaml).
-
 ## 1. Create the Neon database
 
 Create a Neon project and database, then copy the pooled PostgreSQL connection URL.
@@ -32,17 +30,33 @@ Create or select a Cloudinary product environment and collect:
 
 Do not expose the API secret in frontend code or commit it to the repository.
 
-## 3. Deploy the Render Blueprint
+## 3. Create the API service manually
+
+You do not need to create a Render PostgreSQL database. The Neon database is already external, and the two applications can be added as separate Render Web Services.
 
 In Render:
 
-1. Open **New > Blueprint**.
+1. Open **New > Web Service**.
 2. Connect this GitHub repository.
-3. Select [render.yaml](render.yaml).
-4. Apply the blueprint.
-5. Complete every environment variable marked **sync: false**.
+3. Set **Root Directory** to `backend`.
+4. Set **Runtime** to `Python 3`.
+5. Set **Build Command** to:
 
-Before the frontend is assigned a public URL, use the placeholder Render URL only as a temporary value. Rebuild the frontend after setting the final API URL.
+```text
+pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+```
+
+6. Set **Start Command** to:
+
+```text
+gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2
+```
+
+7. Set **Health Check Path** to `/api/v1/health/`.
+8. Add the API environment variables listed below.
+9. Deploy the service.
+
+You may use Render's current free web-service option if it is available for your account and region. If Render prompts for a card, cancel that service tier or confirm its plan requirements before continuing. The application does not need a Render PostgreSQL service.
 
 ## 4. API environment variables
 
@@ -53,6 +67,7 @@ Set these values on `eagle-masterpiece-api`:
 | `DJANGO_SECRET_KEY` | A long random value generated only in Render |
 | `DJANGO_DEBUG` | `False` |
 | `DJANGO_ALLOWED_HOSTS` | Your API hostname, for example `eagle-masterpiece-api.onrender.com` |
+| `RENDER_EXTERNAL_HOSTNAME` | Optional exact API hostname; Render also supports automatic hostname detection in settings |
 | `DATABASE_URL` | Neon pooled connection URL, including `sslmode=require` |
 | `DATABASE_CONN_MAX_AGE` | `60` |
 | `DJANGO_ADMIN_BASE_URL` | The final API HTTPS URL |
@@ -75,6 +90,28 @@ Optional SMTP variables:
 | `EMAIL_USE_TLS` | `True` |
 
 ## 5. Frontend environment variables
+
+Create a second Render Web Service manually:
+
+1. Open **New > Web Service**.
+2. Connect the same GitHub repository.
+3. Set **Root Directory** to `frontend`.
+4. Set **Runtime** to `Node`.
+5. Set **Build Command** to:
+
+```text
+npm ci && npm run build
+```
+
+6. Set **Start Command** to:
+
+```text
+npm start
+```
+
+7. Set **Health Check Path** to `/`.
+8. Add the frontend environment variables below.
+9. Deploy the service.
 
 Set these values on `eagle-masterpiece-web`:
 
@@ -109,7 +146,7 @@ https://example.com,https://www.example.com
 
 ## 7. Database migrations and admin
 
-The Blueprint build command automatically runs:
+The manual API build command runs:
 
 ```text
 python manage.py migrate
