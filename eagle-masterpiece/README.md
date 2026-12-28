@@ -74,6 +74,10 @@ cd ..\backend
 .\.venv\Scripts\python.exe manage.py check
 ```
 
+## Render deployment
+
+Production deployment instructions for Neon PostgreSQL, Cloudinary media, and separate Django/Next.js Render services are documented in [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## Security boundaries
 
 Only Django owns persistence, validation, authentication, administration, and business rules. The Next.js application consumes published REST data and never stores backend credentials or secrets.
