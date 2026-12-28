@@ -153,13 +153,21 @@ python manage.py migrate
 python manage.py collectstatic --noinput
 ```
 
-After the first deployment, open the Render shell for `eagle-masterpiece-api` and create an administrator:
+On Render's free plan, Shell access may be unavailable. The repository includes an automatic, idempotent `bootstrap_admin` management command. Update the API build command to:
 
-```shell
-python manage.py createsuperuser
+```text
+pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate && python manage.py bootstrap_admin
 ```
 
-The shell command must be run with the production environment variables loaded.
+Set these environment variables on `eagle-masterpiece-api`:
+
+| Variable | Value |
+| --- | --- |
+| `DJANGO_ADMIN_USERNAME` | Desired Django Admin username |
+| `DJANGO_ADMIN_EMAIL` | Desired Django Admin email |
+| `DJANGO_ADMIN_PASSWORD` | A strong unique password |
+
+The command creates the superuser once. It does not reset an existing user's password. Remove the three variables after the account is created; retain an environment backup outside source control.
 
 ## 8. Verify the deployment
 
@@ -172,3 +180,53 @@ https://YOUR-FRONTEND-SERVICE.onrender.com/
 ```
 
 Use Django Admin to upload a test image and confirm that it is returned as a Cloudinary URL.
+
+## 9. Troubleshooting "Content service unavailable"
+
+This message is shown when the Next.js frontend cannot fetch a Django API resource.
+
+### Confirm the API is reachable
+
+Open this URL in a browser:
+
+```text
+https://YOUR-API-SERVICE.onrender.com/api/v1/health/
+```
+
+It must return JSON containing `"status": "ok"`. A `400` response means `DJANGO_ALLOWED_HOSTS` is missing the API hostname. A `500` or timeout means the API service, Neon connection, or migration failed.
+
+Then open:
+
+```text
+https://YOUR-API-SERVICE.onrender.com/api/v1/company/
+```
+
+- `200` with company JSON means the API and published company profile are working.
+- `404` means the company profile has not been created or is not marked published in Django Admin.
+- `400`, `401`, `403`, or `502/503/504` indicates a host, CORS, service, database, or network issue.
+
+### Confirm the frontend API URL
+
+Set `NEXT_PUBLIC_API_BASE_URL` on the frontend service to the exact API URL, including `/api/v1` and no trailing slash:
+
+```text
+https://YOUR-API-SERVICE.onrender.com/api/v1
+```
+
+This is a build-time Next.js variable. After changing it, select **Manual Deploy > Clear build cache & deploy** or trigger a new build. A frontend deployment that was built before the variable was set will continue to use `http://localhost:8000/api/v1`.
+
+Do not use the Django `/admin/` URL or only the API hostname without `/api/v1`.
+
+## 10. Troubleshooting "Server Error (500)"
+
+Open the API service logs in Render and look for the first traceback below `GET /admin/`. A 500 is usually caused by a missing or incorrect `DATABASE_URL`, an incomplete migration, or a missing `DJANGO_SECRET_KEY`.
+
+Free Render plans may not provide Shell access. Use the build-command bootstrap instead:
+
+```text
+pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate && python manage.py bootstrap_admin
+```
+
+Set `DJANGO_ADMIN_USERNAME`, `DJANGO_ADMIN_EMAIL`, and `DJANGO_ADMIN_PASSWORD`, then redeploy. Remove those variables after the superuser is created.
+
+Open `/api/v1/health/`. It should return `{"status":"ok","database":"ok"}`. If it returns `503` with `"database":"unavailable"`, fix `DATABASE_URL` and redeploy. The URL must be a Neon PostgreSQL URL, include `sslmode=require`, and contain no surrounding quotes or spaces.
