@@ -27,7 +27,7 @@ export default function ImpactPage() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             {impactFocusAreas.map((area) => (
-              <article className="border border-white/20 p-6" key={area.id}>
+              <article className="glass-card-dark rounded-[1.25rem] p-6 reveal-up" key={area.id}>
                 <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand-gold">Proposed focus</p>
                 <h3 className="mt-3 font-display text-2xl">{area.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-slate-200">{area.description}</p>

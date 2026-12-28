@@ -9,7 +9,7 @@ type StateProps = {
 };
 
 const wrapperClassName =
-  "flex min-h-40 flex-col items-center justify-center border border-brand-light-grey bg-brand-off-white px-6 py-10 text-center";
+  "glass-panel flex min-h-40 flex-col items-center justify-center rounded-[1.25rem] px-6 py-10 text-center reveal-up";
 
 export function LoadingState({ className, message = "Loading…" }: StateProps) {
   return (

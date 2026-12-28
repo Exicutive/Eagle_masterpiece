@@ -27,7 +27,7 @@ export default function ProjectsPage() {
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {projectCategories.map((category) => (
-              <article className="border-t border-brand-light-grey py-6" key={category.id}>
+              <article className="glass-card rounded-[1.25rem] p-6 reveal-up" key={category.id}>
                 <h3 className="text-xl font-bold text-brand-dark">{category.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-brand-body">{category.description}</p>
               </article>

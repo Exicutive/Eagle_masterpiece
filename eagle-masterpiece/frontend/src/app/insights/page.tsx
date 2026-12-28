@@ -24,7 +24,7 @@ export default function InsightsPage() {
           <h2 className="mt-4 font-display text-4xl text-brand-dark">Areas for future company perspectives</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {insightCategories.map((category) => (
-              <article className="border-t border-brand-light-grey py-6" key={category.id}>
+              <article className="glass-card rounded-[1.25rem] p-6 reveal-up" key={category.id}>
                 <h3 className="text-xl font-bold text-brand-dark">{category.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-brand-body">{category.description}</p>
               </article>
@@ -40,7 +40,7 @@ export default function InsightsPage() {
           </div>
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {proposedInsightTopics.map((topic, index) => (
-              <article className="border-t border-brand-gold py-6" key={topic}>
+              <article className="glass-card rounded-[1.25rem] p-6 reveal-up" key={topic}>
                 <p className="text-xs font-bold text-brand-gold">0{index + 1}</p>
                 <h3 className="mt-3 font-display text-2xl text-brand-dark">{topic}</h3>
                 <p className="mt-3 text-sm leading-7 text-brand-body">Proposed topic for a future, clearly attributed company publication.</p>

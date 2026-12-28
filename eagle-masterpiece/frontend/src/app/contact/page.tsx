@@ -20,7 +20,7 @@ export default function ContactPage() {
       <PageHero breadcrumb="Contact Us" description="Discuss general enquiries, business consultations, professional training, partnerships and social enterprise opportunities." eyebrow="Contact" title="Begin the conversation" />
       <section className="bg-white py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
-          <aside className="space-y-8">
+          <aside className="glass-panel rounded-[1.5rem] p-6 reveal-up sm:p-8">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">How can we help?</p>
               <h2 className="mt-5 font-display text-4xl leading-tight text-brand-dark">Tell us what you&apos;d like to discuss.</h2>
@@ -33,7 +33,7 @@ export default function ContactPage() {
             </div>
             {company?.social_links.length ? <div className="flex flex-wrap gap-4 text-sm font-bold text-brand-navy">{company.social_links.map((link) => <a href={link.url} key={link.id} rel="noreferrer" target="_blank">{link.label}</a>)}</div> : null}
           </aside>
-          <div className="border border-brand-light-grey bg-brand-off-white p-6 sm:p-9"><ContactEnquiryForm /></div>
+          <div className="glass-panel rounded-[1.5rem] p-6 reveal-delay-1 sm:p-9"><ContactEnquiryForm /></div>
         </Container>
       </section>
     </>

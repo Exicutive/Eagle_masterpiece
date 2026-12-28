@@ -42,7 +42,7 @@ export default function AboutPage() {
         <Container>
           <div className="grid border-t border-brand-light-grey lg:grid-cols-3">
             {foundation.map((item) => (
-              <article className="border-b border-brand-light-grey py-8 lg:px-8 lg:[&:not(:last-child)]:border-r" key={item.title}>
+              <article className="glass-card rounded-[1.25rem] p-6 reveal-up lg:[&:not(:last-child)]:mr-4" key={item.title}>
                 <h2 className="font-display text-3xl text-brand-dark">{item.title}</h2>
                 <p className="mt-4 text-sm leading-7 text-brand-body">{item.body}</p>
               </article>
@@ -53,7 +53,7 @@ export default function AboutPage() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Core values</p>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {companyProfile.core_values.map((value) => (
-                <article className="border-t border-brand-gold pt-5" key={value.id}>
+                <article className="glass-card rounded-[1.25rem] p-5 reveal-up" key={value.id}>
                   <h3 className="text-lg font-bold text-brand-dark">{value.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-brand-body">{value.description}</p>
                 </article>

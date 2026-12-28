@@ -8,9 +8,11 @@ const footerServices = ["Services overview"];
 
 export function SiteFooter() {
   return (
-    <footer className="bg-brand-navy text-white">
-      <Container className="py-14 sm:py-16 lg:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.85fr_1fr]">
+    <footer className="relative overflow-hidden bg-brand-navy text-white">
+      <div aria-hidden="true" className="absolute -left-28 -top-28 size-72 rounded-full bg-brand-gold/10 blur-3xl" />
+      <div aria-hidden="true" className="absolute -bottom-40 right-0 size-96 rounded-full bg-white/5 blur-3xl" />
+      <Container className="relative py-14 sm:py-16 lg:py-20">
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.06] px-6 py-8 shadow-[0_24px_80px_rgba(0,0,0,0.14)] backdrop-blur-md sm:px-8 grid gap-12 md:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.85fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="grid size-9 place-items-center border border-brand-gold font-display text-xl text-brand-gold">

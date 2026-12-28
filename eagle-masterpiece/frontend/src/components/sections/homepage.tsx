@@ -19,7 +19,7 @@ export async function Homepage() {
           style={{ backgroundImage: `url("${homepageContent.hero.image}")` }}
         />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-brand-navy/80" />
-        <Container className="max-w-5xl">
+        <Container className="max-w-5xl reveal-up">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">
             {homepageContent.hero.eyebrow}
           </p>
@@ -40,9 +40,9 @@ export async function Homepage() {
         </Container>
       </section>
 
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-brand-off-white py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-          <div>
+          <div className="glass-panel rounded-[1.5rem] p-7 reveal-up">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Who we are</p>
             <h2 className="mt-5 font-display text-4xl leading-tight text-brand-dark">
               Business insight, strategic thinking and social purpose.
@@ -63,7 +63,8 @@ export async function Homepage() {
         </Container>
       </section>
 
-      <section className="bg-brand-off-white py-20 sm:py-28">
+      <section className="relative overflow-hidden bg-white py-20 sm:py-28">
+        <div aria-hidden="true" className="absolute left-1/2 top-10 size-72 -translate-x-1/2 rounded-full bg-brand-gold/10 blur-3xl" />
         <Container>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -76,7 +77,7 @@ export async function Homepage() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {proposedServices.slice(0, 3).map((service) => (
-              <article className="border-t border-brand-light-grey py-7" key={service.id}>
+              <article className="glass-panel rounded-[1.25rem] p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(16,36,58,0.14)] reveal-up" key={service.id}>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">Proposed service</p>
                 <h3 className="mt-3 text-xl font-bold text-brand-dark">{service.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-brand-body">{service.summary}</p>

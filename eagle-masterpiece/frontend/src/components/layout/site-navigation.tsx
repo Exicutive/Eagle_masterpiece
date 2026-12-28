@@ -26,10 +26,10 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
           <Link
             aria-current={active ? "page" : undefined}
             className={cn(
-              "border-b-2 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold",
+              "relative px-1 py-3 text-sm font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand-gold after:transition-transform after:duration-300",
               active
-                ? "border-brand-gold text-brand-navy"
-                : "border-transparent text-brand-body hover:border-brand-gold/60 hover:text-brand-navy",
+                ? "text-brand-navy after:scale-x-100"
+                : "text-brand-body hover:text-brand-navy hover:after:scale-x-100",
             )}
             href={item.href}
             key={item.href}

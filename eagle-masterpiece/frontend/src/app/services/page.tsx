@@ -29,7 +29,7 @@ export default function ServicesPage() {
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {proposedServices.map((service, index) => (
-              <article className="border-t border-brand-light-grey py-8" key={service.id}>
+              <article className="glass-card rounded-[1.25rem] p-6 reveal-up" key={service.id}>
                 <div className="flex items-start gap-5">
                   <span className="text-xs font-bold text-brand-gold">0{index + 1}</span>
                   <div>
